@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS aeris CHARACTER SET utf8mb4;
+USE aeris;
+
+CREATE TABLE IF NOT EXISTS readings (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  suhu       FLOAT NOT NULL,
+  kelembapan FLOAT NOT NULL,
+  gas        INT   NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pengaturan (
+  id             TINYINT UNSIGNED PRIMARY KEY,
+  interval_detik INT   NOT NULL DEFAULT 3,
+  suhu_maks      FLOAT NOT NULL DEFAULT 30,
+  rh_maks        FLOAT NOT NULL DEFAULT 60,
+  gas_sedang     INT   NOT NULL DEFAULT 150,
+  gas_buruk      INT   NOT NULL DEFAULT 300
+);
+
+INSERT IGNORE INTO pengaturan (id) VALUES (1);
